@@ -1,0 +1,113 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>致张雪</title>
+
+<style type="text/css">
+@font-face {
+	font-family: digit;
+	src: url('css/digital-7_mono.ttf') format("truetype");
+}
+</style>
+
+<link href="css/default.css" type="text/css" rel="stylesheet">
+<script type="text/javascript" src="js/jquery.js"></script>
+<script type="text/javascript" src="js/garden.js"></script>
+<script type="text/javascript" src="js/functions.js"></script>
+
+</head>
+
+<body>
+
+<div id="mainDiv">
+	<div id="content">
+		<div id="code">
+			<!-- <span class="comments">/**</span><br /> -->
+			<span class="space"/><span class="comments">* <a id='nowTime'></a>.</span><br />
+		<!-- 	<span class="space"/><span class="comments">*/</span><br /> -->
+			<!-- Boy's name = <span class="keyword">Mr</span>  <a id="boys-name"></a> <br /> -->
+			<br/>
+			亲爱的小宝宝：<!-- <span class="keyword"></span> --><a id="girls-name"></a> <br />
+			<span class="comments">今天有没有好好吃饭 😃😋 </span><br />
+			有没有好好睡午觉 zzzZ<br />
+			<span class="comments">是不是又吃的零食 😡😳</span><br />
+			今天心情还好嘛 ｡•́︿•̀｡<br />
+			<span class="comments">今天累不累 😕</span><br />
+			不在你身边，我不知道能怎么去安慰你 😢🤐<br />
+			<span class="comments">所以我想到了这种方式</span><br />
+			你还记不记的，我还欠你赞美你的三句话 <br />
+			<span class="comments">跟你直接说你肯定又会说 哦 所以我就在这里说了</span><br />
+			<span class="comments">宝宝</span><br />
+			<span class="comments">你是落落大方的 俏皮 有活力 你有办法给人带来欢乐 </span><br />
+			<span class="comments">古灵精怪 反正我在你身边的时候 我总是想笑（不是嘲笑）</span><br />
+			<span class="keyword">你也是</span> 温柔细腻的 <span class="keyword">你会照顾虑我的情绪 </span><br />
+			<span class="comments">因为有时候跟你聊天有些话我不知道怎么说 但是你随口提的两句就能让我有了方向</span><br />
+			<span class="keyword">你笑起来像个小天使 你的笑真的很治愈</span> 望你能跟表情包上说的那样-我每天都笑 <br />
+			<span class="comments">你也是 漂亮美丽的 跟你站一块 我有点觉得我配不上你</span><br />
+			<span class="comments">不跟你开玩笑 我总觉得别人会用异样的眼光看我</span><br />
+			<span class="comments">还有你是小皇帝 你可千万不要否定自己 你做的都很棒</span><br />
+			我还想说的是:<br />
+			不要老是想那些虚无缥缈的东西 你有爱的人 也有爱你的人 只是现在有些迷茫<br />
+			二十岁有二十岁的想法 三十岁有三十岁的感悟<br />
+			像昨天那个视频里说的 我们能做的就是把握当下 拥抱变化<br />
+			PS：我不是在对你说教哦 我只是想跟你说一下我的想法<br />
+		</div>
+		<div id="loveHeart">
+			<canvas id="garden"></canvas>
+			<div id="words">
+				<div id="messages">
+					亲爱的，这是我们在一起的美好时光。
+					<div id="elapseClock"></div>
+				</div>
+				<div id="loveu">
+					希望你天天开心！没有烦恼<br/>
+					<div class="signature">—— 喜欢你的<a id="signature-name"></a></div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div id="copyright">
+		<a href="#">....</a><br />
+		<a href="#">....</a><br />
+		
+	</div>
+</div>
+
+<script type="text/javascript">
+var togetherTime = '2025-06-24 17:31:00'
+var nowTime="2025-8-5 20:23:16"
+$("#boys-name").text('孙钦扬')
+$("#girls-name").text('张雪')
+$("#signature-name").text('孙钦扬')
+$("#together-time").text(togetherTime.split(' ')[0])
+$("#nowTime").text(nowTime.split(' ')[0])
+var offsetX = $("#loveHeart").width() / 2;
+var offsetY = $("#loveHeart").height() / 2 - 55;
+var together = new Date(togetherTime);
+if (!document.createElement('canvas').getContext) {
+	var msg = document.createElement("div");
+	msg.id = "errorMsg";
+	msg.innerHTML = "Your browser doesn't support HTML5!<br/>Recommend use Chrome 14+/IE 9+/Firefox 7+/Safari 4+"; 
+	document.body.appendChild(msg);
+	$("#code").css("display", "none")
+	$("#copyright").css("position", "absolute");
+	$("#copyright").css("bottom", "10px");
+	document.execCommand("stop");
+} else {
+	setTimeout(function () {
+		startHeartAnimation();
+	}, 5000);
+
+	timeElapse(together);
+	setInterval(function () {
+		timeElapse(together);
+	}, 500);
+
+	adjustCodePosition();
+	$("#code").typewriter();
+}
+</script>
+
+</body>
+</html>
